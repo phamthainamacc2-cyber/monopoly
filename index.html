@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a0a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tỷ Phú">
+  <title>Cờ Tỷ Phú Online</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- SCREENS -->
+<div id="app">
+
+  <!-- MAIN MENU -->
+  <div id="screen-menu" class="screen active">
+    <div class="menu-bg">
+      <div class="city-skyline"></div>
+      <div class="clouds">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+      </div>
+      <div class="road"></div>
+      <div class="floating-coins" id="menuCoins"></div>
+    </div>
+    <div class="menu-content">
+      <div class="logo-wrap">
+        <div class="logo-badge">
+          <div class="logo-vehicles">
+            <div class="logo-truck">🚛</div>
+            <div class="logo-plane">✈️</div>
+            <div class="logo-ship">🚢</div>
+          </div>
+          <h1 class="logo-title">CỜ TỶ PHÚ</h1>
+          <p class="logo-sub">ONLINE</p>
+        </div>
+      </div>
+      <div class="menu-buttons">
+        <button class="btn-menu btn-play" onclick="showScreen('setup-players')">
+          <span class="btn-icon">▶</span> CHƠI NGAY
+        </button>
+        <button class="btn-menu btn-settings" onclick="showScreen('settings-main')">
+          <span class="btn-icon">⚙</span> CÀI ĐẶT
+        </button>
+        <button class="btn-menu btn-rules" onclick="showScreen('rules')">
+          <span class="btn-icon">📖</span> LUẬT CHƠI
+        </button>
+      </div>
+      <div class="menu-bottom">
+        <button class="btn-icon-sm" title="Mua">🛒</button>
+        <button class="btn-icon-sm" title="Hồ sơ">👤</button>
+        <button class="btn-icon-sm btn-fav" title="Yêu thích">❤️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETUP PLAYERS -->
+  <div id="screen-setup-players" class="screen">
+    <div class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">TẠO GAME MỚI</div>
+        <div class="modal-body">
+          <div id="players-list"></div>
+          <div class="add-player-section">
+            <p class="section-label">THÊM NGƯỜI CHƠI</p>
+            <div class="add-btns">
+              <button class="add-btn btn-human" onclick="addPlayer('human')">
+                <span class="add-icon">👤</span>
+                <span>NGƯỜI</span>
+              </button>
+              <button class="add-btn btn-medium" onclick="addPlayer('medium')">
+                <span class="add-icon">🤖</span>
+                <span>ROBOT<br>VỪA</span>
+              </button>
+              <button class="add-btn btn-easy" onclick="addPlayer('easy')">
+                <span class="add-icon">🤖</span>
+                <span>ROBOT<br>DỄ</span>
+              </button>
+              <button class="add-btn btn-hard" onclick="addPlayer('hard')">
+                <span class="add-icon">🤖</span>
+                <span>ROBOT<br>KHÓ</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-back" onclick="showScreen('menu')">← QUAY LẠI</button>
+          <button class="btn-next" onclick="showScreen('setup-params')">TIẾP THEO →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETUP PARAMS -->
+  <div id="screen-setup-params" class="screen">
+    <div class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">THÔNG SỐ GAME</div>
+        <div class="modal-body">
+          <p class="section-label">THỜI GIAN</p>
+          <div class="param-row">
+            <div class="param-card selected" id="mode-fast" onclick="selectMode('fast')">
+              <h3>NHANH</h3>
+              <div class="param-details">
+                <p>Tiền ban đầu: <b>12.500</b></p>
+                <p>Lương: <b>1.000</b></p>
+                <p>Tín dụng: <b>3.000</b></p>
+                <p>Thuê max: <b>500%</b></p>
+              </div>
+            </div>
+            <div class="param-card" id="mode-long" onclick="selectMode('long')">
+              <h3>DÀI</h3>
+              <div class="param-details">
+                <p>Tiền ban đầu: <b>10.000</b></p>
+                <p>Lương: <b>200</b></p>
+                <p>Tín dụng: <b>1.000</b></p>
+                <p>Thuê max: <b>116%</b></p>
+              </div>
+            </div>
+          </div>
+          <p class="section-label" style="margin-top:20px">XÚC XẮC</p>
+          <div class="dice-row">
+            <button class="dice-btn selected" id="dice-1" onclick="selectDice(1)">1</button>
+            <button class="dice-btn" id="dice-2" onclick="selectDice(2)">2</button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-back" onclick="showScreen('setup-players')">← QUAY LẠI</button>
+          <button class="btn-play-start" onclick="startGame()">CHƠI ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MAIN -->
+  <div id="screen-settings-main" class="screen">
+    <div class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">CÀI ĐẶT</div>
+        <div class="modal-body">
+          <div class="setting-row">
+            <span>🔊 Âm thanh</span>
+            <label class="toggle"><input type="checkbox" id="s-sound" checked onchange="toggleSound()"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <span>🎵 Nhạc nền</span>
+            <label class="toggle"><input type="checkbox" id="s-music" checked onchange="toggleMusic()"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <span>⚡ Hiệu ứng</span>
+            <label class="toggle"><input type="checkbox" id="s-fx" checked><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <span>🤖 Tốc độ AI</span>
+            <select id="ai-speed" class="setting-select">
+              <option value="fast">Nhanh</option>
+              <option value="normal" selected>Bình thường</option>
+              <option value="slow">Chậm</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-back" onclick="showScreen('menu')">← QUAY LẠI</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <div id="screen-rules" class="screen">
+    <div class="modal-overlay">
+      <div class="modal-box modal-tall">
+        <div class="modal-header">LUẬT CHƠI</div>
+        <div class="modal-body rules-body">
+          <div class="rule-item"><span class="rule-icon">🎲</span><div><b>Tung xúc xắc</b><p>Mỗi lượt tung xúc xắc và di chuyển theo số.</p></div></div>
+          <div class="rule-item"><span class="rule-icon">🏠</span><div><b>Mua đất</b><p>Dừng ở ô trống, bạn có thể mua để sở hữu.</p></div></div>
+          <div class="rule-item"><span class="rule-icon">💰</span><div><b>Thu tiền thuê</b><p>Ai đi vào đất của bạn phải trả tiền thuê.</p></div></div>
+          <div class="rule-item"><span class="rule-icon">🏗️</span><div><b>Xây nhà</b><p>Sở hữu đủ bộ màu để xây nhà, tăng tiền thuê.</p></div></div>
+          <div class="rule-item"><span class="rule-icon">🚂</span><div><b>Nhà ga</b><p>Sở hữu nhiều ga tàu tăng tiền thuê đặc biệt.</p></div></div>
+          <div class="rule-item"><span class="rule-icon">🎴</span><div><b>Ô Cơ Hội</b><p>Rút thẻ ngẫu nhiên, có thể được thưởng hoặc phạt.</p></div></div>
+          <div class="rule-item"><span class="rule-icon">🏛️</span><div><b>START</b><p>Mỗi lần qua START được nhận lương.</p></div></div>
+          <div class="rule-item"><span class="rule-icon">⛓️</span><div><b>Tù</b><p>Vào tù phải ở lại 3 lượt hoặc trả tiền chuộc.</p></div></div>
+          <div class="rule-item"><span class="rule-icon">🏆</span><div><b>Thắng</b><p>Người cuối cùng còn tiền là người chiến thắng!</p></div></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-back" onclick="showScreen('menu')">← QUAY LẠI</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME BOARD -->
+  <div id="screen-game" class="screen">
+    <div id="game-container">
+      <!-- Board -->
+      <div id="board-wrap">
+        <div id="board">
+          <div id="board-cells"></div>
+          <div id="board-center">
+            <div class="center-logo">CỜ<br>TỶ PHÚ</div>
+            <div id="coins-anim" class="coins-anim"></div>
+            <div class="plane-wrap"><div class="plane-anim">✈️</div></div>
+            <div class="dice-area">
+              <div id="dice-container">
+                <div class="die" id="die1"><div class="die-face"></div></div>
+                <div class="die" id="die2"><div class="die-face"></div></div>
+              </div>
+              <button id="btn-roll" class="btn-game btn-roll-game" onclick="rollDice()">🎲 TUNG</button>
+            </div>
+            <div class="action-btns">
+              <button class="btn-action" onclick="showBuild()">🏗️ XÂY</button>
+              <button class="btn-action" onclick="showSell()">💸 BÁN</button>
+              <button class="btn-action" onclick="showBank()">🏦 NGÂN HÀNG</button>
+              <button class="btn-action" onclick="showDeal()">🤝 ĐỔI</button>
+            </div>
+          </div>
+          <div id="players-tokens"></div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div id="sidebar">
+        <div class="sidebar-header">
+          <button class="btn-pause" onclick="showPause()">⏸</button>
+          <span class="turn-indicator" id="turn-label">Lượt của: <b id="current-player-name">-</b></span>
+        </div>
+        <div id="score-board">
+          <!-- filled by JS -->
+        </div>
+        <div id="history-box">
+          <div class="history-title">LỊCH SỬ</div>
+          <div id="history-log"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE MENU -->
+    <div id="pause-overlay" class="pause-overlay hidden">
+      <div class="pause-box">
+        <button class="pause-btn btn-resume" onclick="hidePause()">▶ TIẾP TỤC</button>
+        <button class="pause-btn btn-settings-p" onclick="hidePause();showScreen('settings-main')">⚙ CÀI ĐẶT</button>
+        <button class="pause-btn btn-exit" onclick="saveAndExit()">💾 LƯU & THOÁT</button>
+      </div>
+    </div>
+
+    <!-- BUY PROPERTY MODAL -->
+    <div id="buy-modal" class="game-modal hidden">
+      <div class="gm-box">
+        <div class="gm-header" id="buy-header">MUA ĐẤT</div>
+        <div class="gm-body">
+          <div class="property-preview" id="buy-preview"></div>
+          <p id="buy-desc"></p>
+          <p class="price-tag" id="buy-price"></p>
+        </div>
+        <div class="gm-footer">
+          <button class="btn-decline" onclick="declineBuy()">❌ TỪ CHỐI</button>
+          <button class="btn-confirm" onclick="confirmBuy()">✅ MUA</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAY RENT MODAL -->
+    <div id="rent-modal" class="game-modal hidden">
+      <div class="gm-box">
+        <div class="gm-header">💸 TIỀN THUÊ</div>
+        <div class="gm-body">
+          <p id="rent-desc"></p>
+          <p class="price-tag rent-tag" id="rent-amount"></p>
+        </div>
+        <div class="gm-footer">
+          <button class="btn-confirm" onclick="closeRentModal()">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHANCE MODAL -->
+    <div id="chance-modal" class="game-modal hidden">
+      <div class="gm-box">
+        <div class="gm-header">🎴 CƠ HỘI</div>
+        <div class="gm-body">
+          <div class="chance-card" id="chance-text"></div>
+        </div>
+        <div class="gm-footer">
+          <button class="btn-confirm" onclick="closeChanceModal()">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAIL MODAL -->
+    <div id="jail-modal" class="game-modal hidden">
+      <div class="gm-box">
+        <div class="gm-header">⛓️ TÙ</div>
+        <div class="gm-body">
+          <p id="jail-desc"></p>
+        </div>
+        <div class="gm-footer">
+          <button class="btn-decline" onclick="closeJailModal()">Ở lại</button>
+          <button class="btn-confirm" onclick="payJail()">💰 Trả 500 để ra</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUILD MODAL -->
+    <div id="build-modal" class="game-modal hidden">
+      <div class="gm-box">
+        <div class="gm-header">🏗️ XÂY NHÀ</div>
+        <div class="gm-body" id="build-body"></div>
+        <div class="gm-footer">
+          <button class="btn-decline" onclick="closeBuildModal()">ĐÓNG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SELL MODAL -->
+    <div id="sell-modal" class="game-modal hidden">
+      <div class="gm-box">
+        <div class="gm-header">💸 BÁN TÀI SẢN</div>
+        <div class="gm-body" id="sell-body"></div>
+        <div class="gm-footer">
+          <button class="btn-decline" onclick="closeSellModal()">ĐÓNG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BANK MODAL -->
+    <div id="bank-modal" class="game-modal hidden">
+      <div class="gm-box">
+        <div class="gm-header">🏦 NGÂN HÀNG</div>
+        <div class="gm-body" id="bank-body"></div>
+        <div class="gm-footer">
+          <button class="btn-decline" onclick="closeBankModal()">ĐÓNG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WINNER SCREEN -->
+    <div id="winner-overlay" class="winner-overlay hidden">
+      <div class="winner-box">
+        <div class="winner-trophy">🏆</div>
+        <h2 id="winner-name">NGƯỜI CHIẾN THẮNG</h2>
+        <p id="winner-money"></p>
+        <div class="fireworks" id="fireworks"></div>
+        <button class="btn-play-start" onclick="showScreen('menu')">🏠 MENU CHÍNH</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="js/board.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js');
+  }
+</script>
+</body>
+</html>
